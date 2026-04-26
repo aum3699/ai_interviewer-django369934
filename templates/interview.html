@@ -380,9 +380,7 @@ async function nextQ() {
         const data = await res.json();
         
         if (data.has_next) {
-            // Instead of reload, construct next question URL with session
-            const nextIndex = (data.current_index || 0) + 1;
-            window.location.href = '/interview/?q=' + nextIndex;
+            window.location.reload();
         } else {
             window.location.href = '/result/';
         }
